@@ -83,6 +83,7 @@ main { padding-block: 1.7rem 3.5rem; }
 .reset { border: 0; border-radius: .35rem; color: var(--accent); background: var(--accent-soft); padding: .45rem .7rem; font-size: .9rem; font-weight: 700; }
 .reset:hover { background: #cde9ef; }
 .results-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1.2rem; padding: .75rem .1rem 0; color: var(--muted); font-size: .91rem; }
+.publication-notes { margin: .32rem .1rem 0; color: var(--muted); font-size: .875rem; }
 #result-count { font-weight: 700; color: var(--ink); }
 .empty { padding: 1.4rem; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; margin-top: 1.6rem; }
 
@@ -108,6 +109,7 @@ tbody + tbody, .detail-row { border-top: 1px solid var(--line); }
 .entry > th { font-weight: 700; }
 .entry > td { font-size: .94rem; }
 .publication-venue { font-weight: 650; }
+.publication-metric { display: block; margin-top: .18rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .publication-date { color: var(--muted); font-size: .875rem; margin-top: .24rem; }
 .entry:hover, .entry:focus-within { background: #f8fbfc; }
 .metric { font-variant-numeric: tabular-nums; }
