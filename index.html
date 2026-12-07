@@ -15,7 +15,7 @@
     <div class="hero-layout">
       <div>
         <h1>腦腫瘤 MRI Baseline 比較</h1>
-        <p>38 筆實驗設定 · 3 類訓練條件 · 3 筆具有官方程式碼及確認的 Dice 病例清單</p>
+        <p>38 筆實驗設定 · 3 類 · 3 筆有官方程式碼和可核對的 Dice 測試清單</p>
       </div>
       <a href="baseline-comparison.csv" class="download" download>下載完整 CSV</a>
     </div>
@@ -28,7 +28,7 @@
       <input id="search" type="search" placeholder="方法、資料集、序列或指標">
     </label>
     <label class="field" for="category-select">類別
-      <select id="category-select"><option value="">全部類別</option><option value="no-contrast">不使用顯影，GT 僅供計分</option><option value="no-gt-training">訓練不用腫瘤 GT</option><option value="healthy-training">只用健康者影像訓練</option></select>
+      <select id="category-select"><option value="">全部類別</option><option value="no-contrast">不使用顯影，GT 僅供計分（含待確認）</option><option value="no-gt-training">訓練不用腫瘤 GT</option><option value="healthy-training">只用健康者影像訓練</option></select>
     </label>
     <label class="field" for="dimension">Dice 計分維度
       <select id="dimension"><option value="">全部維度</option><option>2D</option><option>3D</option>
@@ -41,14 +41,14 @@
   </form>
   <div class="results-meta">
     <span id="result-count" role="status" aria-atomic="true">顯示 38／38 筆</span>
-    <p>各成績沿用論文的評估設定。展開各列可查看門檻、資料切分及來源。</p>
+    <p>Dice 的計分單位與門檻依論文設定。展開各列可查看 AUPRC／AP 層級、資料切分及來源。</p>
   </div>
   <p id="empty" class="empty" hidden>找不到符合條件的實驗設定。請調整篩選或搜尋字詞。</p>
   <section id="no-contrast" class="category" aria-labelledby="no-contrast-heading">
   <div class="section-heading">
-    <h2 id="no-contrast-heading">不使用顯影，GT 僅供計分</h2><span class="count">8 筆</span>
+    <h2 id="no-contrast-heading">不使用顯影，GT 僅供計分（含待確認）</h2><span class="count">8 筆</span>
   </div>
-  <p class="description">真實腫瘤 GT 僅用於最後計分。</p>
+  <p class="description">AVSD 的正式調參與 AutoRG-Brain S1 的二值化是否曾參照真實腫瘤 GT，仍待確認。</p>
   <div class="table-frame">
     <table aria-labelledby="no-contrast-heading" role="table">
       <colgroup><col class="col-method"><col class="col-date"><col class="col-dim"><col class="col-dice">
@@ -166,17 +166,17 @@
 </tbody>
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
-    <th scope="row" class="method" role="rowheader">Lei 等，2024，AutoRG-Brain S1／原文支援 T1、T2、FLAIR 等，二值化待確認</th>
+    <th scope="row" class="method" role="rowheader">Lei 等，2024，AutoRG-Brain S1／BraTS2021 T2-FLAIR，二值化待確認</th>
     <td data-label="論文發表日期" role="cell">2024-07-23（該組成績的預印本）</td>
     <td data-label="Dice 維度" role="cell">3D</td>
-    <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 75.69 ± 16.49%</span></td>
+    <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 T2-FLAIR 75.69 ± 16.49%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
     <td data-label="測試清單" role="cell"><span class="tag unconfirmed">還不能確認</span></td>
     <td data-toggle-cell role="cell"><button type="button" class="toggle" hidden aria-expanded="true"
-      aria-controls="detail-8" aria-label="收合 Lei 等，2024，AutoRG-Brain S1／原文支援 T1、T2、FLAIR 等，二值化待確認 詳情"></button></td>
+      aria-controls="detail-8" aria-label="收合 Lei 等，2024，AutoRG-Brain S1／BraTS2021 T2-FLAIR，二值化待確認 詳情"></button></td>
   </tr>
   <tr class="detail-row" id="detail-8" role="row">
-    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>3D；BraTS2021 75.69 ± 16.49%。表 1 合併報告，序列別 Dice 未提供</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>預印本表 1 列 DSC、Precision、Sensitivity。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>以合成病灶訓練，解剖分支用配準圖譜。S1 未用真實病灶遮罩訓練；分割輸出的二值化與校準未報。S2 另用真實病灶標註</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>院內 SSPH 健康組 2,707 例，2,165 例訓練，542 例院內測試。表 1 的 S1 腦瘤評估用 BraTS2021 全 1,251 例。SSPH 病例 ID 未找到，公開的 RadGenome 清單 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 對應另一個資料設定</dd><dt>測試清單與論文 Dice 的對應</dt><dd>還不能確認逐案清單。作者確認 S1 腦瘤 Dice 評估用 BraTS2021 全 1,251 例。RadGenome 分組檔 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 用於另一實驗</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">train_val_test_split.json</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有，官方 GitHub (<a href="https://github.com/ljy19970415/AutoRG-Brain">github.com</a>)</dd><dt>模型權重</dt><dd>有 AutoRG_Brain_SEG (<a href="https://huggingface.co/JiayuLei/AutoRG_Brain/tree/main">huggingface.co</a>) 公開權重，README 列有真實病灶資料，未確認表 1 的 S1-only checkpoint</dd><dt>符合重跑資格</dt><dd>否</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>arXiv 作者稿 §2–3、表 1 (<a href="https://arxiv.org/html/2407.16684">arxiv.org</a>)、日期來源 (<a href="https://arxiv.org/abs/2407.16684">arxiv.org</a>)</dd><dt>成績來源</dt><dd><a href="https://arxiv.org/html/2407.16684">arxiv.org</a></dd></dl></div></div></td>
+    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>3D；BraTS2021 1,251 例的 T2-FLAIR 為 75.69 ± 16.49%（表 1 與表 3）</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>預印本表 1 列 DSC、Precision、Sensitivity。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>以合成病灶訓練，解剖分支用配準圖譜。S1 未用真實病灶遮罩訓練；分割輸出的二值化與校準未報。S2 另用真實病灶標註</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>院內 SSPH 健康組 2,707 例，2,165 例訓練、542 例留出（§4.2 正文稱測試，表 3 列為驗證）。表 1 的 S1 腦瘤評估用 BraTS2021 全 1,251 例的 T2-FLAIR。SSPH 病例 ID 未找到，公開的 RadGenome 清單 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 對應另一個資料設定</dd><dt>測試清單與論文 Dice 的對應</dt><dd>還不能確認逐案清單。作者確認 S1 腦瘤 Dice 評估用 BraTS2021 全 1,251 例的 T2-FLAIR。RadGenome 分組檔 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 用於另一實驗</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">train_val_test_split.json</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有，官方 GitHub (<a href="https://github.com/ljy19970415/AutoRG-Brain">github.com</a>)</dd><dt>模型權重</dt><dd>有 AutoRG_Brain_SEG (<a href="https://huggingface.co/JiayuLei/AutoRG_Brain/tree/main">huggingface.co</a>) 公開權重，README 列有真實病灶資料，未確認表 1 的 S1-only checkpoint</dd><dt>符合重跑資格</dt><dd>否</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>arXiv 作者稿 §2–3、表 1 (<a href="https://arxiv.org/html/2407.16684">arxiv.org</a>)、日期來源 (<a href="https://arxiv.org/abs/2407.16684">arxiv.org</a>)</dd><dt>成績來源</dt><dd><a href="https://arxiv.org/html/2407.16684">arxiv.org</a></dd></dl></div></div></td>
   </tr>
 </tbody>
     </table>
@@ -204,12 +204,12 @@
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 87.8%；T1 65.8%；T2 79.5%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
-    <td data-label="測試清單" role="cell"><span class="tag unconfirmed">還不能確認</span></td>
+    <td data-label="測試清單" role="cell"><span class="tag confirmed">作者確認沿用</span></td>
     <td data-toggle-cell role="cell"><button type="button" class="toggle" hidden aria-expanded="true"
       aria-controls="detail-9" aria-label="收合 Al Ghallabi 等，2026，MRI-Router／FLAIR、未增強 T1、T2 各自推論 詳情"></button></td>
   </tr>
   <tr class="detail-row" id="detail-9" role="row">
-    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>2D，BraTS2021 表 1 評有病灶切片。87.8%／65.8%／79.5%</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>WACV 原文表 1 列 DSC、Sensitivity、Precision、SSIM。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>待確認。每序列使用各自的二值化門檻，原文未交代選法。從腦瘤病例選取無病灶像素的訓練切片，沿用 MMCCD 協定</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>原文說沿用 MMCCD 的 BraTS2021 病例切分、預處理與評估協定。訓練取患者的無病灶切片，Dice 評病灶切片。可參照 MMCCD 分組檔 (<a href="https://github.com/ZiyunLiang/MMCCD/tree/master/datasets">github.com</a>)，Router 獨立清單未找到</dd><dt>測試清單與論文 Dice 的對應</dt><dd>還不能確認。作者說沿用 MMCCD 協定，未發布 MRI-Router 的獨立評分清單。MMCCD 139 例測試清單 (<a href="https://github.com/ZiyunLiang/MMCCD/blob/master/datasets/brats_split_testing.txt">github.com</a>) 可作參照</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://github.com/ZiyunLiang/MMCCD/blob/master/datasets/brats_split_testing.txt">brats_split_testing.txt</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有官方頁，僅 README／LICENSE，尚無實作，官方 GitHub (<a href="https://github.com/wafaAlghallabi/MRI-Router">github.com</a>)</dd><dt>模型權重</dt><dd>未找到公開的對應 checkpoint</dd><dt>符合重跑資格</dt><dd>否</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>WACV 原文 §3–4、表 1 (<a href="https://openaccess.thecvf.com/content/WACV2026/papers/Al_Ghallabi_A_Multi-Agent_Diffusion_Approach_for_MRI_Anomaly_Segmentation_via_Modality-Specific_WACV_2026_paper.pdf#page=1">openaccess.thecvf.com</a>)、日期來源 (<a href="https://wacv.thecvf.com/Conferences/2026">wacv.thecvf.com</a>)</dd><dt>成績來源</dt><dd><a href="https://openaccess.thecvf.com/content/WACV2026/papers/Al_Ghallabi_A_Multi-Agent_Diffusion_Approach_for_MRI_Anomaly_Segmentation_via_Modality-Specific_WACV_2026_paper.pdf#page=1">openaccess.thecvf.com</a></dd></dl></div></div></td>
+    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>2D，BraTS2021 表 1 評有病灶切片。87.8%／65.8%／79.5%</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>WACV 原文表 1 列 DSC、Sensitivity、Precision、SSIM。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>待確認。每序列使用各自的二值化門檻，原文未交代選法。從腦瘤病例選取無病灶像素的訓練切片，沿用 MMCCD 協定</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>原文說沿用 MMCCD 的 BraTS2021 病例切分、預處理與評估協定。訓練取患者的無病灶切片，Dice 評病灶切片。可參照 MMCCD 分組檔 (<a href="https://github.com/ZiyunLiang/MMCCD/tree/master/datasets">github.com</a>)，Router 獨立清單未找到</dd><dt>測試清單與論文 Dice 的對應</dt><dd>作者確認沿用 MMCCD 切分。MRI-Router §4.1 明示沿用 MMCCD 病例切分，MMCCD 作者 README 指明其論文用的 139 例測試清單 (<a href="https://github.com/ZiyunLiang/MMCCD/blob/master/datasets/brats_split_testing.txt">github.com</a>)。MRI-Router 未另發布獨立評分清單</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://github.com/ZiyunLiang/MMCCD/blob/master/datasets/brats_split_testing.txt">brats_split_testing.txt</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有官方頁，僅 README／LICENSE，尚無實作，官方 GitHub (<a href="https://github.com/wafaAlghallabi/MRI-Router">github.com</a>)</dd><dt>模型權重</dt><dd>未找到公開的對應 checkpoint</dd><dt>符合重跑資格</dt><dd>否</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>WACV 原文 §3–4、表 1 (<a href="https://openaccess.thecvf.com/content/WACV2026/papers/Al_Ghallabi_A_Multi-Agent_Diffusion_Approach_for_MRI_Anomaly_Segmentation_via_Modality-Specific_WACV_2026_paper.pdf#page=1">openaccess.thecvf.com</a>)、日期來源 (<a href="https://wacv.thecvf.com/Conferences/2026">wacv.thecvf.com</a>)</dd><dt>成績來源</dt><dd><a href="https://openaccess.thecvf.com/content/WACV2026/papers/Al_Ghallabi_A_Multi-Agent_Diffusion_Approach_for_MRI_Anomaly_Segmentation_via_Modality-Specific_WACV_2026_paper.pdf#page=1">openaccess.thecvf.com</a></dd></dl></div></div></td>
   </tr>
 </tbody>
 <tbody data-dimensions="2D" data-rerun="yes" role="rowgroup">
@@ -217,7 +217,7 @@
     <th scope="row" class="method" role="rowheader">Liang 等，2024，IterMask²／FLAIR；另有獨立 T1ce 實驗</th>
     <td data-label="論文發表日期" role="cell">2024-10-06（Springer 上線）</td>
     <td data-label="Dice 維度" role="cell">2D</td>
-    <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 固定 80.2%；逐片最佳 85.9%</span></td>
+    <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 固定規則 80.2%；逐片用測試 GT 回選 85.9%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
     <td data-label="測試清單" role="cell"><span class="tag confirmed">作者確認</span><br><span class="tag retrain">需重訓</span></td>
     <td data-toggle-cell role="cell"><button type="button" class="toggle" hidden aria-expanded="true"
@@ -462,12 +462,12 @@
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2 49.00 ± 0.84%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">AUPRC 54.07 ± 1.06%</span></td>
-    <td data-label="測試清單" role="cell"><span class="tag confirmed">作者確認</span><br><span class="tag retrain">需重訓</span></td>
+    <td data-label="測試清單" role="cell"><span class="tag confirmed">官方設定佐證</span><br><span class="tag retrain">需重訓</span></td>
     <td data-toggle-cell role="cell"><button type="button" class="toggle" hidden aria-expanded="true"
       aria-controls="detail-25" aria-label="收合 Behrendt 等，2024，pDDPM／健康 IXI T2 詳情"></button></td>
   </tr>
   <tr class="detail-row" id="detail-25" role="row">
-    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>2D／patch 推論，3D 每例 Dice。BraTS2021 1,151 例，固定取樣加感知損失 49.00 ± 0.84%</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>BraTS2021 原文表 1，同一組固定取樣與感知損失設定。固定門檻由 100 例驗證集 GT 選定。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>是，獨立驗證集。100 例有腫瘤標註的驗證集掃 Dice 選全域門檻，再固定測試</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>論文 IXI 每折 358／44（訓練／驗證），另留健康 158。BraTS2021 100 驗證／1,151 測試，官方 CSV (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/tree/main/Data/splits">github.com</a>) 可查病例。已核對 BraTS 檔案筆數。IXI 以第 0 折為例，原始訓練 CSV 有 387 資料列、374 個唯一 IXI ID，與論文 358 不同，實際過濾後名單待確認</dd><dt>測試清單與論文 Dice 的對應</dt><dd>作者確認切分，公開設定指向同一組。原文列 100 驗證、1,151 測試，官方設定讀取 1,151 例測試 CSV (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_test.csv">github.com</a>) 與 100 例驗證 CSV (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_val.csv">github.com</a>)。表中 49.00% 為驗證集定門檻後的測試 Dice</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_test.csv">Brats21_test.csv</a></li><li><a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_val.csv">Brats21_val.csv</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有，官方 GitHub (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD">github.com</a>)</dd><dt>模型權重</dt><dd>未找到公開的對應 checkpoint</dd><dt>符合重跑資格</dt><dd>是</dd><dt>重跑方式與待確認事項</dt><dd>需重訓。未找到對應權重。IXI 第 0 折公開訓練 CSV 有 374 個唯一 ID，論文報 358 例，實際過濾後的訓練名單待確認</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>MIDL／PMLR 原文 §4、表 1 (<a href="https://proceedings.mlr.press/v227/behrendt24a/behrendt24a.pdf">proceedings.mlr.press</a>)、日期來源 (<a href="https://proceedings.mlr.press/v227/">proceedings.mlr.press</a>)</dd><dt>成績來源</dt><dd><a href="https://proceedings.mlr.press/v227/behrendt24a/behrendt24a.pdf#page=7">proceedings.mlr.press</a></dd></dl></div></div></td>
+    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>2D／patch 推論，3D 每例 Dice。BraTS2021 1,151 例，固定取樣加區塊重建損失 Lp（只計入加噪區塊） 49.00 ± 0.84%</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>BraTS2021 原文表 1，同一組固定取樣與區塊重建損失 Lp（只計入加噪區塊）設定。固定門檻由 100 例驗證集 GT 選定。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>是，獨立驗證集。100 例有腫瘤標註的驗證集掃 Dice 選全域門檻，再固定測試</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>論文 IXI 每折 358／44（訓練／驗證），另留健康 158。BraTS2021 100 驗證／1,151 測試，官方 CSV (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/tree/main/Data/splits">github.com</a>) 可查病例。已核對 BraTS 檔案筆數。IXI 以第 0 折為例，原始訓練 CSV 有 387 資料列、374 個唯一 IXI ID，與論文 358 不同，實際過濾後名單待確認</dd><dt>測試清單與論文 Dice 的對應</dt><dd>官方設定佐證。原文列 100 驗證、1,151 測試，官方設定讀取 1,151 例測試 CSV (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_test.csv">github.com</a>) 與 100 例驗證 CSV (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_val.csv">github.com</a>)。表中 49.00% 為驗證集定門檻後的測試 Dice</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_test.csv">Brats21_test.csv</a></li><li><a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD/blob/main/Data/splits/Brats21_val.csv">Brats21_val.csv</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有，官方 GitHub (<a href="https://github.com/FinnBehrendt/patched-Diffusion-Models-UAD">github.com</a>)</dd><dt>模型權重</dt><dd>未找到公開的對應 checkpoint</dd><dt>符合重跑資格</dt><dd>是</dd><dt>重跑方式與待確認事項</dt><dd>需重訓。未找到對應權重。IXI 第 0 折公開訓練 CSV 有 374 個唯一 ID，論文報 358 例，實際過濾後的訓練名單待確認</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>MIDL／PMLR 原文 §4、表 1 (<a href="https://proceedings.mlr.press/v227/behrendt24a/behrendt24a.pdf">proceedings.mlr.press</a>)、日期來源 (<a href="https://proceedings.mlr.press/v227/">proceedings.mlr.press</a>)</dd><dt>成績來源</dt><dd><a href="https://proceedings.mlr.press/v227/behrendt24a/behrendt24a.pdf#page=7">proceedings.mlr.press</a></dd></dl></div></div></td>
   </tr>
 </tbody>
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
@@ -655,14 +655,14 @@
     <th scope="row" class="method" role="rowheader">AutoRG-Brain S1／正常 MRI 與合成病灶，健康資格待確認</th>
     <td data-label="論文發表日期" role="cell">2024-07-23（該組成績的預印本）</td>
     <td data-label="Dice 維度" role="cell">3D</td>
-    <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 75.69 ± 16.49%</span></td>
+    <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 T2-FLAIR 75.69 ± 16.49%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
     <td data-label="測試清單" role="cell"><span class="tag unconfirmed">還不能確認</span></td>
     <td data-toggle-cell role="cell"><button type="button" class="toggle" hidden aria-expanded="true"
       aria-controls="detail-38" aria-label="收合 AutoRG-Brain S1／正常 MRI 與合成病灶，健康資格待確認 詳情"></button></td>
   </tr>
   <tr class="detail-row" id="detail-38" role="row">
-    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>3D，BraTS2021 75.69 ± 16.49%，見第 1 類</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>預印本表 1 列 DSC、Precision、Sensitivity。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>S1 使用合成病灶與解剖圖譜，真實影像受試者的健康納入條件與二值化細節待確認</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>院內 SSPH 健康組 2,707 例，2,165 例訓練，542 例院內測試。表 1 的 S1 腦瘤評估用 BraTS2021 全 1,251 例。SSPH 病例 ID 未找到，公開的 RadGenome 清單 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 對應另一個資料設定</dd><dt>測試清單與論文 Dice 的對應</dt><dd>還不能確認逐案清單。作者確認 S1 腦瘤 Dice 評估用 BraTS2021 全 1,251 例。RadGenome 分組檔 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 用於另一實驗</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">train_val_test_split.json</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有，官方 GitHub (<a href="https://github.com/ljy19970415/AutoRG-Brain">github.com</a>)</dd><dt>模型權重</dt><dd>有 AutoRG_Brain_SEG (<a href="https://huggingface.co/JiayuLei/AutoRG_Brain/tree/main">huggingface.co</a>) 公開權重，README 列有真實病灶資料，未確認表 1 的 S1-only checkpoint</dd><dt>符合重跑資格</dt><dd>否</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>作者稿 §2–3 (<a href="https://arxiv.org/html/2407.16684">arxiv.org</a>)、日期來源 (<a href="https://arxiv.org/abs/2407.16684">arxiv.org</a>)</dd><dt>成績來源</dt><dd><a href="https://arxiv.org/html/2407.16684">arxiv.org</a></dd></dl></div></div></td>
+    <td colspan="7" role="cell"><div class="detail-grid"><div class="detail-group"><h3>評分與門檻</h3><dl><dt>Dice 計算方式與分數</dt><dd>3D，BraTS2021 T2-FLAIR 75.69 ± 16.49%，同第 1 類</dd><dt>Dice 與 AUPRC／AP 的評估設定</dt><dd>預印本表 1 列 DSC、Precision、Sensitivity。</dd><dt>GT 是否用於選門檻及其他用途</dt><dd>S1 使用合成病灶與解剖圖譜，真實影像受試者的健康納入條件與二值化細節待確認</dd></dl></div><div class="detail-group"><h3>資料切分與測試清單</h3><dl><dt>訓練／驗證／測試病例與切分</dt><dd>院內 SSPH 健康組 2,707 例，2,165 例訓練、542 例留出（§4.2 正文稱測試，表 3 列為驗證）。表 1 的 S1 腦瘤評估用 BraTS2021 全 1,251 例的 T2-FLAIR。SSPH 病例 ID 未找到，公開的 RadGenome 清單 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 對應另一個資料設定</dd><dt>測試清單與論文 Dice 的對應</dt><dd>還不能確認逐案清單。作者確認 S1 腦瘤 Dice 評估用 BraTS2021 全 1,251 例的 T2-FLAIR。RadGenome 分組檔 (<a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">huggingface.co</a>) 用於另一實驗</dd><dt>清單及參照網址</dt><dd><ul class="links"><li><a href="https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI/blob/main/train_val_test_split.json">train_val_test_split.json</a></li></ul></dd></dl></div><div class="detail-group"><h3>程式碼與權重</h3><dl><dt>官方程式碼</dt><dd>有，官方 GitHub (<a href="https://github.com/ljy19970415/AutoRG-Brain">github.com</a>)</dd><dt>模型權重</dt><dd>有 AutoRG_Brain_SEG (<a href="https://huggingface.co/JiayuLei/AutoRG_Brain/tree/main">huggingface.co</a>) 公開權重，README 列有真實病灶資料，未確認表 1 的 S1-only checkpoint</dd><dt>符合重跑資格</dt><dd>否</dd></dl></div><div class="detail-group"><h3>文獻與成績來源</h3><dl><dt>原始來源</dt><dd>作者稿 §2–3 (<a href="https://arxiv.org/html/2407.16684">arxiv.org</a>)、日期來源 (<a href="https://arxiv.org/abs/2407.16684">arxiv.org</a>)</dd><dt>成績來源</dt><dd><a href="https://arxiv.org/html/2407.16684">arxiv.org</a></dd></dl></div></div></td>
   </tr>
 </tbody>
     </table>
