@@ -25,7 +25,7 @@
 <main class="wrap" id="comparison">
   <form class="filters" id="filters" aria-label="比較表篩選" hidden>
     <label class="field" for="search">搜尋實驗設定
-      <input id="search" type="search" placeholder="方法、資料集、序列或指標">
+      <input id="search" type="search" placeholder="方法、資料集或期刊／會議">
     </label>
     <label class="field" for="category-select">類別
       <select id="category-select"><option value="">全部類別</option><option value="no-contrast">不使用顯影，GT 僅供計分（含待確認）</option><option value="no-gt-training">訓練不用腫瘤 GT</option><option value="healthy-training">只用健康者影像訓練</option></select>
@@ -51,10 +51,10 @@
   <p class="description">AVSD 的正式調參與 AutoRG-Brain S1 的二值化是否曾參照真實腫瘤 GT，仍待確認。</p>
   <div class="table-frame">
     <table aria-labelledby="no-contrast-heading" role="table">
-      <colgroup><col class="col-method"><col class="col-date"><col class="col-dim"><col class="col-dice">
+      <colgroup><col class="col-method"><col class="col-publication"><col class="col-dim"><col class="col-dice">
         <col class="col-pr"><col class="col-verify"><col class="col-expand"></colgroup>
       <thead role="rowgroup"><tr role="row">
-        <th scope="col" role="columnheader">Baseline／實驗設定</th><th scope="col" role="columnheader">論文發表日期</th>
+        <th scope="col" role="columnheader">Baseline／實驗設定</th><th scope="col" role="columnheader">發表來源與日期</th>
         <th scope="col" role="columnheader">Dice 維度</th><th scope="col" role="columnheader">Dice (%)</th>
         <th scope="col" role="columnheader">AUPRC／AP (%)</th><th scope="col" role="columnheader">測試清單</th>
         <th scope="col" role="columnheader">詳情</th>
@@ -62,7 +62,10 @@
       <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Liang 等，2026，IterMask3D／FLAIR 或 T2 獨立輸入</th>
-    <td data-label="論文發表日期" role="cell">2025-08-28（線上先刊；2026-01 刊期）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2025.103763">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2025-08-28（線上先刊；2026-01 刊期）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 69.7%；T2 53.8%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -77,7 +80,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Chatterjee 等，2022，StRegA／T2</th>
-    <td data-label="論文發表日期" role="cell">2022-09-06（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.compbiomed.2022.106093">Computers in Biology and Medicine（期刊）</a></div>
+      <div class="publication-date">2022-09-06（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2：僅 IXI 63.1 ± 11.7%；IXI＋MOOD 64.2 ± 10.1%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -92,7 +98,10 @@
 <tbody data-dimensions="2D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Bercea 等，2021，Local OASIS AE／FedDis，FLAIR</th>
-    <td data-label="論文發表日期" role="cell">2021-03-05（該組成績的預印本）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://arxiv.org/abs/2103.03705">arXiv（表列成績的預印本）</a><br><a href="https://doi.org/10.1038/s42256-022-00515-2">Nature Machine Intelligence（2022 擴充版）</a></div>
+      <div class="publication-date">2021-03-05（該組成績的預印本）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">Local OASIS AE 26.2 ± 15.5%；FedDis 41.7 ± 20.3%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -107,7 +116,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Zhang 等，2025，SynthTumour junior／FLAIR</th>
-    <td data-label="論文發表日期" role="cell">2025-04-05（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2025.103568">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2025-04-05（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 73.10%；BTFLAIR 65.40%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -122,7 +134,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Zhang 等，2025，SynthTumour senior／FLAIR</th>
-    <td data-label="論文發表日期" role="cell">2025-04-05（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2025.103568">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2025-04-05（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 78.03%；BTFLAIR 69.21%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -137,7 +152,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Roberts 等，2026，PathoDraw／未增強 T1，健康影像定門檻版本</th>
-    <td data-label="論文發表日期" role="cell">2026-11-16（arXiv）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://arxiv.org/abs/2611.21975">arXiv（預印本）</a></div>
+      <div class="publication-date">2026-11-16（arXiv）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">約 42%／16%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -152,7 +170,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Noushkaran 等，2026，AVSD／FLAIR，整體調參待確認</th>
-    <td data-label="論文發表日期" role="cell">2026-04-28（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.asej.2026.104201">Ain Shams Engineering Journal（期刊）</a></div>
+      <div class="publication-date">2026-04-28（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2019 79.21 ± 5.62%；BraTS2020 81.81 ± 5.46%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -167,7 +188,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Lei 等，2024，AutoRG-Brain S1／BraTS2021 T2-FLAIR，二值化待確認</th>
-    <td data-label="論文發表日期" role="cell">2024-07-23（該組成績的預印本）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://arxiv.org/abs/2407.16684">arXiv（表列成績的預印本）</a><br><a href="https://doi.org/10.1109/JBHI.2025.3646647">IEEE Journal of Biomedical and Health Informatics（2026 期刊版）</a></div>
+      <div class="publication-date">2024-07-23（該組成績的預印本）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 T2-FLAIR 75.69 ± 16.49%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -189,10 +213,10 @@
   <p class="description">分割模型訓練不用真實腫瘤 GT，顯影不設限。定門檻方式見各列詳情。</p>
   <div class="table-frame">
     <table aria-labelledby="no-gt-training-heading" role="table">
-      <colgroup><col class="col-method"><col class="col-date"><col class="col-dim"><col class="col-dice">
+      <colgroup><col class="col-method"><col class="col-publication"><col class="col-dim"><col class="col-dice">
         <col class="col-pr"><col class="col-verify"><col class="col-expand"></colgroup>
       <thead role="rowgroup"><tr role="row">
-        <th scope="col" role="columnheader">Baseline／實驗設定</th><th scope="col" role="columnheader">論文發表日期</th>
+        <th scope="col" role="columnheader">Baseline／實驗設定</th><th scope="col" role="columnheader">發表來源與日期</th>
         <th scope="col" role="columnheader">Dice 維度</th><th scope="col" role="columnheader">Dice (%)</th>
         <th scope="col" role="columnheader">AUPRC／AP (%)</th><th scope="col" role="columnheader">測試清單</th>
         <th scope="col" role="columnheader">詳情</th>
@@ -200,7 +224,10 @@
       <tbody data-dimensions="2D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Al Ghallabi 等，2026，MRI-Router／FLAIR、未增強 T1、T2 各自推論</th>
-    <td data-label="論文發表日期" role="cell">2026-03（WACV；論文上線日待確認）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1109/WACV61042.2026.00021">IEEE／CVF WACV 2026（會議）</a></div>
+      <div class="publication-date">2026-03（WACV；論文上線日待確認）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 87.8%；T1 65.8%；T2 79.5%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -215,7 +242,10 @@
 <tbody data-dimensions="2D" data-rerun="yes" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Liang 等，2024，IterMask²／FLAIR；另有獨立 T1ce 實驗</th>
-    <td data-label="論文發表日期" role="cell">2024-10-06（Springer 上線）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/978-3-031-72111-3_32">MICCAI 2024（會議）</a></div>
+      <div class="publication-date">2024-10-06（Springer 上線）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 固定規則 80.2%；逐片用測試 GT 回選 85.9%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -230,7 +260,10 @@
 <tbody data-dimensions="2D" data-rerun="yes" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Liang 等，2024，MMCCD／FLAIR，訓練配對 T2</th>
-    <td data-label="論文發表日期" role="cell">2024-02-03（Springer 上線；2023 工作坊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/978-3-031-47425-5_16">MICCAI 2023 AMAI（工作坊）</a></div>
+      <div class="publication-date">2024-02-03（Springer 上線；2023 工作坊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 60.92%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -245,7 +278,10 @@
 <tbody data-dimensions="2D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Beizaee 等，2025，MAD-AD S2／單序列</th>
-    <td data-label="論文發表日期" role="cell">2025-08-07（Springer 上線）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/978-3-031-96625-5_10">IPMI 2025（會議）</a></div>
+      <div class="publication-date">2025-08-07（Springer 上線）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 76.2%；T2 73.2%；T1 63.4%；T1ce 68.5%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -260,7 +296,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Le Gia 與 Ahn，2026，CoDeGraph3D／T2 或未增強 T1</th>
-    <td data-label="論文發表日期" role="cell">2026-05-05（PMLR 卷冊日期）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://proceedings.mlr.press/v315/le-gia26a.html">MIDL 2026（會議，PMLR 315）</a></div>
+      <div class="publication-date">2026-05-05（PMLR 卷冊日期）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2 41.3%；T1 29.5%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">體素 AP：T2 49.1%；T1 33.8%</span></td>
@@ -275,7 +314,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">François 與 Tinarrage，2026，拓撲法 WT／FLAIR</th>
-    <td data-label="論文發表日期" role="cell">2026-05-25（期刊出版）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/s10851-026-01300-1">Journal of Mathematical Imaging and Vision（期刊）</a></div>
+      <div class="publication-date">2026-05-25（期刊出版）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR WT 76 ± 27%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -290,7 +332,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Alameddine 等，2026，US-ATHC／T1、T1ce、T2、FLAIR</th>
-    <td data-label="論文發表日期" role="cell">2026-02-09（期刊出版）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.3390/biomedicines14020397">Biomedicines（期刊）</a></div>
+      <div class="publication-date">2026-02-09（期刊出版）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">WT 93.2%；TC 91.9%；ET 89.9%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -305,7 +350,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Zhao 等，2021，AUCseg／WT 用 FLAIR，後續子區使用 T1ce 等</th>
-    <td data-label="論文發表日期" role="cell">2021-06-14（期刊出版）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.3389/fonc.2021.679952">Frontiers in Oncology（期刊）</a></div>
+      <div class="publication-date">2021-06-14（期刊出版）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">WT 82.09 ± 10.51%（預設 GMM）；調參後 84.20%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -320,7 +368,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Comas-Quiles 等，2026，MViT-AE／含 T1ce</th>
-    <td data-label="論文發表日期" role="cell">2026-04-01（Springer 上線；2025 工作坊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/978-3-032-16365-3_45">MICCAI 2025 BraTS-Lighthouse（挑戰工作坊）</a></div>
+      <div class="publication-date">2026-04-01（Springer 上線；2025 工作坊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">WT 43.7%；TC 31.6%；ET 35.0%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">未見報告</span></td>
@@ -335,7 +386,10 @@
 <tbody data-dimensions="2D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Synomaly／BraTS2023 的腦 MRI 實驗</th>
-    <td data-label="論文發表日期" role="cell">2025-07-26（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2025.103737">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2025-07-26（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 73.9 ± 23.4%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -350,7 +404,10 @@
 <tbody data-dimensions="2D 3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Pinaya 等，2022，3D Transformer／FLAIR，健康資格有條件</th>
-    <td data-label="論文發表日期" role="cell">2022-05-04（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2022.102475">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2022-05-04（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D／3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">3D 61.7%；2D 表 4 53.7%；另有 2D 消融段落 75.9%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">2D 表 4：55.5%；3D 未報告</span></td>
@@ -365,7 +422,10 @@
 <tbody data-dimensions="unknown" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Xu 等，2025，LF-SynthSeg／單 T2，候選</th>
-    <td data-label="論文發表日期" role="cell">2024-10-31（線上先刊；2025 刊期）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1109/JBHI.2024.3489721">IEEE Journal of Biomedical and Health Informatics（期刊）</a></div>
+      <div class="publication-date">2024-10-31（線上先刊；2025 刊期）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">待確認</td>
     <td data-label="Dice (%)" role="cell"><span class="metric missing">待確認</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">待確認</span></td>
@@ -380,7 +440,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Zhang 等，2023，Sim2Real，候選</th>
-    <td data-label="論文發表日期" role="cell">2023-01-31（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1109/JBHI.2023.3240844">IEEE Journal of Biomedical and Health Informatics（原始論文）</a></div>
+      <div class="publication-date">2023-01-31（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D（重測）</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 重測 66.44 ± 22.44%；原版待確認</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">重測未報告；原版待確認</span></td>
@@ -402,10 +465,10 @@
   <p class="description">真實訓練影像的健康資格以各列說明為準，涵蓋資格待確認的候選設定。</p>
   <div class="table-frame">
     <table aria-labelledby="healthy-training-heading" role="table">
-      <colgroup><col class="col-method"><col class="col-date"><col class="col-dim"><col class="col-dice">
+      <colgroup><col class="col-method"><col class="col-publication"><col class="col-dim"><col class="col-dice">
         <col class="col-pr"><col class="col-verify"><col class="col-expand"></colgroup>
       <thead role="rowgroup"><tr role="row">
-        <th scope="col" role="columnheader">Baseline／實驗設定</th><th scope="col" role="columnheader">論文發表日期</th>
+        <th scope="col" role="columnheader">Baseline／實驗設定</th><th scope="col" role="columnheader">發表來源與日期</th>
         <th scope="col" role="columnheader">Dice 維度</th><th scope="col" role="columnheader">Dice (%)</th>
         <th scope="col" role="columnheader">AUPRC／AP (%)</th><th scope="col" role="columnheader">測試清單</th>
         <th scope="col" role="columnheader">詳情</th>
@@ -413,7 +476,10 @@
       <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">IterMask3D／ADNI FLAIR、OASIS-3 T2</th>
-    <td data-label="論文發表日期" role="cell">2025-08-28（線上先刊；2026-01 刊期）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2025.103763">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2025-08-28（線上先刊；2026-01 刊期）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 69.7%；T2 53.8%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -428,7 +494,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">StRegA／IXI、MOOD</th>
-    <td data-label="論文發表日期" role="cell">2022-09-06（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.compbiomed.2022.106093">Computers in Biology and Medicine（期刊）</a></div>
+      <div class="publication-date">2022-09-06（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2：僅 IXI 63.1 ± 11.7%；IXI＋MOOD 64.2 ± 10.1%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -443,7 +512,10 @@
 <tbody data-dimensions="2D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">FedDis／Local OASIS 與 OASIS + ADNI 聯邦模型</th>
-    <td data-label="論文發表日期" role="cell">2021-03-05（該組成績的預印本）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://arxiv.org/abs/2103.03705">arXiv（表列成績的預印本）</a><br><a href="https://doi.org/10.1038/s42256-022-00515-2">Nature Machine Intelligence（2022 擴充版）</a></div>
+      <div class="publication-date">2021-03-05（該組成績的預印本）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">Local OASIS AE 26.2 ± 15.5%；FedDis 41.7 ± 20.3%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -458,7 +530,10 @@
 <tbody data-dimensions="3D" data-rerun="yes" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Behrendt 等，2024，pDDPM／健康 IXI T2</th>
-    <td data-label="論文發表日期" role="cell">2024-01-23（PMLR 卷冊日期）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://proceedings.mlr.press/v227/behrendt24a.html">MIDL 2023（會議，PMLR 227）</a></div>
+      <div class="publication-date">2024-01-23（PMLR 卷冊日期）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2 49.00 ± 0.84%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">AUPRC 54.07 ± 1.06%</span></td>
@@ -473,7 +548,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Behrendt 等，2025，cDDPM／健康 IXI T2</th>
-    <td data-label="論文發表日期" role="cell">2025-01-22（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.compbiomed.2025.109660">Computers in Biology and Medicine（期刊）</a></div>
+      <div class="publication-date">2025-01-22（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2 56.30 ± 1.25%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">AUPRC 58.82 ± 1.56%</span></td>
@@ -488,7 +566,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Baker 與 Brockmeier，2026，Patch2Loc／健康 IXI T2</th>
-    <td data-label="論文發表日期" role="cell">2026-08-30（PMLR 卷冊日期）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://proceedings.mlr.press/v300/baker26a.html">AISTATS 2026（會議，PMLR 300）</a></div>
+      <div class="publication-date">2026-08-30（PMLR 卷冊日期）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2 59.50 ± 1.45%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">AUPRC 55.40 ± 1.30%</span></td>
@@ -503,7 +584,10 @@
 <tbody data-dimensions="unknown" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Naval Marimont 等，2024，DISYRE v2／健康 CamCAN，加合成異常</th>
-    <td data-label="論文發表日期" role="cell">2024-10-03（Springer 上線）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/978-3-031-72120-5_23">MICCAI 2024（會議）</a></div>
+      <div class="publication-date">2024-10-03（Springer 上線）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">待確認</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T1 51.0%；T2 73.0%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">AP：T1 48.0%；T2 79.0%</span></td>
@@ -518,7 +602,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Frotscher 等，2025，健康 MRI 重測基準／CamCAN、HCP、IXI</th>
-    <td data-label="論文發表日期" role="cell">2025-12-01（arXiv）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://arxiv.org/abs/2512.01534">arXiv（預印本）</a></div>
+      <div class="publication-date">2025-12-01（arXiv）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T1／T2：RIAD 16.1%／23.6%；IterMask 29.7%／25.7%；ANDi 23.2%／42.5%；Disyre 26.4%／64.5%；FAE 43.7%／46.7%；UniAD 23.9%／38.1%；RD 23.1%／28.3%；PatchCore 32.1%／37.2%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">AUPRC T1／T2：RIAD 12.0%／18.7%；IterMask 30.8%／25.2%；ANDi 26.4%／51.8%；Disyre 17.8%／70.1%；FAE 48.0%／52.2%；UniAD 19.8%／38.6%；RD 15.4%／24.7%；PatchCore 22.6%／35.5%</span></td>
@@ -533,7 +620,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Yang 等，2026，DAL／577 例健康 IXI，T1 或 T2</th>
-    <td data-label="論文發表日期" role="cell">2025-12-23（線上先刊；2026 刊期）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2025.103922">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2025-12-23（線上先刊；2026 刊期）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS-GLI T1 48.79%、T2 72.52%；T2 UPenn 75.40%、UCSF 73.03%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">體素 AP：BraTS-GLI T1 54.30%、T2 83.45%；T2 UPenn 87.34%、UCSF 85.79%</span></td>
@@ -548,7 +638,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Yang 等，2026，DEFR／577 例健康 IXI T2</th>
-    <td data-label="論文發表日期" role="cell">2026-11-19（期刊初版）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.3390/bioengineering13111386">Bioengineering（期刊）</a></div>
+      <div class="publication-date">2026-11-19（期刊初版）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T2：BraTS-GLI 76.33%；UPenn-GBM 77.49%；UCSF-PDGM 72.72%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">體素 AP：BraTS-GLI 87.89%；UPenn-GBM 90.02%；UCSF-PDGM 87.49%</span></td>
@@ -563,7 +656,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Meng、Yang 與 Wang，2026／577 例健康 IXI，T1＋T2</th>
-    <td data-label="論文發表日期" role="cell">2026-04-22（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.acra.2026.03.050">Academic Radiology（期刊）</a></div>
+      <div class="publication-date">2026-04-22（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T1＋T2 整體 54.0%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">整體 AP 77.0%</span></td>
@@ -578,7 +674,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Luo 等，2023／578 份無明顯異常的 3D T2</th>
-    <td data-label="論文發表日期" role="cell">2023-01-25（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.compbiomed.2023.106610">Computers in Biology and Medicine（期刊）</a></div>
+      <div class="publication-date">2023-01-25（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">3D BraTS GBM T2 46.2%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">軸位切片偵測 AUPRC 74.1%</span></td>
@@ -593,7 +692,10 @@
 <tbody data-dimensions="2D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Roy、Dorent 與 Burgos，2026／健康 ADNI FLAIR</th>
-    <td data-label="論文發表日期" role="cell">2026-09-25（Springer 上線）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/978-3-032-38091-3_61">MICCAI 2026（會議）</a></div>
+      <div class="publication-date">2026-09-25（Springer 上線）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">2D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 大病灶 72.3 ± 19.2%；中病灶 63.8 ± 22.6%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">像素 AP：大病灶 73.0 ± 24.3%；中病灶 62.5 ± 28.3%</span></td>
@@ -608,7 +710,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Roberts 等，2026，PathoDraw／健康 HCP 與 Chinese HCP 解剖圖，加合成病灶</th>
-    <td data-label="論文發表日期" role="cell">2026-11-16（arXiv）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://arxiv.org/abs/2611.21975">arXiv（預印本）</a></div>
+      <div class="publication-date">2026-11-16（arXiv）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">FLAIR 65.4%；T2 65.3%；T1 53.9%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -623,7 +728,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">Wei 等，2025，SCRPS／640 份健康 OpenBHB T1</th>
-    <td data-label="論文發表日期" role="cell">2025-09-20（Springer 上線）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1007/978-3-032-04937-7_54">MICCAI 2025（會議）</a></div>
+      <div class="publication-date">2025-09-20（Springer 上線）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">T1 37.04 ± 14.54%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>
@@ -638,7 +746,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">SynthTumour junior 與其 OASIS-3 重訓對照／無腫瘤 FLAIR，健康資格待確認</th>
-    <td data-label="論文發表日期" role="cell">2025-04-05（線上先刊）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://doi.org/10.1016/j.media.2025.103568">Medical Image Analysis（期刊）</a></div>
+      <div class="publication-date">2025-04-05（線上先刊）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021：junior 73.10%；Baugh 59.61%；CUAS 54.62%；VAE 42.50%。BTFLAIR 同序 65.40%／48.88%／44.19%／42.26%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric">重訓未報告</span></td>
@@ -653,7 +764,10 @@
 <tbody data-dimensions="3D" data-rerun="no" role="rowgroup">
   <tr class="entry" role="row">
     <th scope="row" class="method" role="rowheader">AutoRG-Brain S1／正常 MRI 與合成病灶，健康資格待確認</th>
-    <td data-label="論文發表日期" role="cell">2024-07-23（該組成績的預印本）</td>
+    <td data-label="發表來源與日期" role="cell">
+      <div class="publication-venue"><a href="https://arxiv.org/abs/2407.16684">arXiv（表列成績的預印本）</a><br><a href="https://doi.org/10.1109/JBHI.2025.3646647">IEEE Journal of Biomedical and Health Informatics（2026 期刊版）</a></div>
+      <div class="publication-date">2024-07-23（該組成績的預印本）</div>
+    </td>
     <td data-label="Dice 維度" role="cell">3D</td>
     <td data-label="Dice (%)" role="cell"><span class="metric">BraTS2021 T2-FLAIR 75.69 ± 16.49%</span></td>
     <td data-label="AUPRC／AP (%)" role="cell"><span class="metric missing">未報告</span></td>

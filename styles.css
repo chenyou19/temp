@@ -94,11 +94,11 @@ main { padding-block: 1.7rem 3.5rem; }
 .description { color: var(--muted); margin-bottom: .75rem; }
 .table-frame { border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); overflow: hidden; }
 table { border-collapse: collapse; table-layout: fixed; width: 100%; }
-.col-method { width: 24%; }
-.col-date { width: 12%; }
+.col-method { width: 23%; }
+.col-publication { width: 17%; }
 .col-dim { width: 8%; }
-.col-dice { width: 20%; }
-.col-pr { width: 18%; }
+.col-dice { width: 18%; }
+.col-pr { width: 16%; }
 .col-verify { width: 12%; }
 .col-expand { width: 6%; }
 thead { background: #e7eff4; color: #243d51; }
@@ -107,6 +107,8 @@ thead th { font-size: .9rem; }
 tbody + tbody, .detail-row { border-top: 1px solid var(--line); }
 .entry > th { font-weight: 700; }
 .entry > td { font-size: .94rem; }
+.publication-venue { font-weight: 650; }
+.publication-date { color: var(--muted); font-size: .875rem; margin-top: .24rem; }
 .entry:hover, .entry:focus-within { background: #f8fbfc; }
 .metric { font-variant-numeric: tabular-nums; }
 .missing { color: var(--muted); }
